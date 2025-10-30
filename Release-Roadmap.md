@@ -13,6 +13,7 @@
 ### Planned Features:
 - Make extension banner code not repeated
 - Change (⭐/Default) patch in options based on a number in extension-version.json for better future proofing
+  - It will still use the one you have saved
 - Make sure the code doesn't say bypass paywall and instead says changes ui of duolingo
 - Change name of file 'exploit banner'
 - Add newly found (hardcoded) patches for unlimited hearts
