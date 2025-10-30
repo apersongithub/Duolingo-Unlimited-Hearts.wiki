@@ -1,4 +1,4 @@
-## ⚡ v3.4: Unlimited Energy 
+## 🟣 v3.4: Unlimited Energy 
 
 **Expected Release:** ???
 
@@ -9,7 +9,7 @@
 
 ---
 
-## 🔮 v3.3.2: QOL Fixes + More Futureproofing    
+## 🔵 v3.3.2: QOL Fixes + More Futureproofing    
 **Expected Release:** First week of November 2025
 
 ### Planned Features:
