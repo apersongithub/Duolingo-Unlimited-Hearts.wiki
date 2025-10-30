@@ -1,14 +1,13 @@
 ## 🟣 v3.4: Unlimited Energy 
 
-**Expected Release:** ???
-
+**Expected Release:** _Whenever Energy gets added to PC_  
 ❗ After this release, this extension will no longer be updated by me. I will only review and approve pull requests from people who contribute.
 
 ### Planned Features:
 - Unlimited Energy Patch (Hardcoded + Network Interception)
 
 ## 🔵 v3.3.2: QOL Fixes + More Futureproofing    
-**Expected Release:** First week of November 2025
+**Expected Release:** _First week of November 2025_
 
 ### Planned Features:
 - Make extension banner code not repeated
