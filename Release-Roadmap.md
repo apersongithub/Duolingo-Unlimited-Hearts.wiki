@@ -1,6 +1,6 @@
 ## ⚡ v3.4: Unlimited Energy 
 
-### **Expected Release:** ???
+## **Expected Release:** ???
 
 ❗ After this release, this extension will no longer be updated by me. I will only review and approve pull requests from people who contribute.
 
