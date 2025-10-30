@@ -1,0 +1,29 @@
+## ⚡ v3.4: Unlimited Energy 
+
+### **Expected Release:** ???
+
+❗ After this release, this extension will no longer be updated by me. I will only review and approve pull requests from people who contribute.
+
+### Planned Features:
+- Unlimited Energy Patch (Hardcoded + Network Interception)
+
+---
+
+## 🔮 v3.3.2: QOL Fixes + More Futureproofing    
+**Expected Release:** First week of November 2025
+
+### Planned Features:
+- Make extension banner code not repeated
+- Change (⭐/Default) patch in options based on a number in extension-version.json for better future proofing
+- Make sure the code doesn't say bypass paywall and instead says changes ui of duolingo
+- Change name of file 'exploit banner'
+- Add newly found (hardcoded) patches for unlimited hearts
+- Extension icon on settings page
+- Add placeholder code for patching energy
+- Add a button for using to create an issue if energy has been added without an extension update so I am notified
+- Code cleaning up for contributors
+- Better Documentation on the extension for contributors
+
+### Possible Features:
+- See what the extension does if the site cannot be patched and add an alert for it possibly
+- Make notification banner not an alert() so it doesn't scare people (maybe)
