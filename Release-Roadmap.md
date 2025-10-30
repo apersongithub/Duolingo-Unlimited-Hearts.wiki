@@ -7,8 +7,6 @@
 ### Planned Features:
 - Unlimited Energy Patch (Hardcoded + Network Interception)
 
----
-
 ## 🔵 v3.3.2: QOL Fixes + More Futureproofing    
 **Expected Release:** First week of November 2025
 
