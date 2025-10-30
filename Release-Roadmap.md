@@ -24,5 +24,5 @@
 - Better Documentation on the extension for contributors
 
 ### Possible Features:
-- See what the extension does if the site cannot be patched and add an alert for it possibly
-- Make notification banner not an alert() so it doesn't scare people (maybe)
+- See what the extension does if the site cannot be patched and add an alert for it
+- Make notification banner not an alert() so it doesn't scare people
