@@ -4,7 +4,7 @@
 
 ❗ After this release, this extension will no longer be updated by me. I will only review and approve pull requests from people who contribute.
 
-⚠ This version might not come out because there is currently no code in duolingo to get unlimited energy standalone similar to how there is for duolingo unlimited hearts. Essentially, even if energy gets added, the previous extension version should work without problems (you will have unlimited energy) there just won't be a patch for unlimited energy **standalone** like there is for unlimited hearts by itself.
+⚠ This version might not come out because there is currently no code in duolingo to get unlimited energy standalone similar to how there is for duolingo unlimited hearts. Essentially, even if energy gets added, the previous extension version should work without problems (you will have unlimited energy because you will have duolingo max/super) there just won't be a patch for unlimited energy **standalone** like there is for unlimited hearts by itself.
 
 ### Planned Features:
 - Unlimited Energy Patch (Hardcoded + Network Interception)
