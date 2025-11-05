@@ -1,2 +1,2 @@
-* Needs Better documentation
+* Slightly better documentation
 * Extension is essentially complete
