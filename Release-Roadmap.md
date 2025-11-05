@@ -1,2 +1,2 @@
-## Currently Nothing
-check back soon lol
+* Needs Better documentation
+* Extension is essentially complete
