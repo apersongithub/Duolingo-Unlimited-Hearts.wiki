@@ -1,6 +1,7 @@
-# Contributing to Duolingo Max (Chrome + Firefox)
+# Contributing to Duolingo Max Extension (Chrome + Firefox)
+### Last updated: 11/6/25
 
-Thank you for contributing! This guide explains the code architecture, the patching pipeline, how “patch modes” work, and step-by-step instructions for adding new patches or new target chunks for both Chrome (MV3) and Firefox (MV2).
+Thank you for contributing and yes this guide is made with AI lol. This guide explains the code architecture, the patching pipeline, how “patch modes” work, and step-by-step instructions for adding new patches or new target chunks for both Chrome (MV3) and Firefox (MV2).
 
 Quick links to key files (permalinked to the current commit):
 - Chrome
