@@ -2,7 +2,7 @@
 
 | **Question** | **Answer** |
 |--------------|------------|
-| Why is the [Chrome Web Store](https://chromewebstore.google.com/detail/duolingo-max/jkcaeflmchplggcelmodjobeakgmhmdb) extension unsupported? | This extension can no longer be updated due to their policies. You may continue to use the current version, but it is a few versions behind and will be removed from the Chrome Web Store once it breaks. If you want the latest version, please use the manual option.|
+| Why is the [Chrome Web Store](https://chromewebstore.google.com/detail/duolingo-max/jkcaeflmchplggcelmodjobeakgmhmdb) unsupported? | This extension can no longer be updated due to their policies. You may continue to use the current version, but it is a few versions behind and will be removed from the Chrome Web Store once it breaks. If you want the latest version, please use the manual option.|
 | Why do I see a white screen and nothing else? | You are likely using an older version of the extension. If not, create an issue. |
 | Why should I use this extension over the userscript(s)? | The extension provides a constant stream of updates with more hardcoded changes to the site to prevent the bypasses from being patched. It also just comes with more QOL features. |
 | Does this follow TOS? | [In my opinion, yes](https://www.duolingo.com/guidelines#:~:text=Script%20or%20cheat,may%20be%20removed.). This is all on the client so there is no effect on the system. |
