@@ -1,5 +1,3 @@
-# Unofficial Duolingo API Documentation
-
 ## 1. Service Base URLs
 > [!IMPORTANT]
 > Authentication usually requires a JWT (JSON Web Token) in the `Authorization` header:  
