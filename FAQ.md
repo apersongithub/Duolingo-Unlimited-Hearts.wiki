@@ -4,6 +4,7 @@
 |--------------|------------|
 | Why is the [Chrome Web Store](https://chromewebstore.google.com/detail/duolingo-max/jkcaeflmchplggcelmodjobeakgmhmdb) unsupported? | This extension can no longer be updated due to their policies. You may continue to use the current version there, but it is a few versions behind and will be removed from the Chrome Web Store once it breaks. **If you want the latest version, please use the manual option.** |
 | Why do I see a white screen and nothing else? | You are likely using an older version of the extension. If not, create an issue. |
+| Why is my authentic Duolingo Super not changed to Duolingo Max? | No idea, but you don't need this extension if you have Super since it provides the same exact feature set on the website (on the app it is different). Remember, this extension doesn't grant a server-side subscription. |
 | What is remote patch sync? | It is just a number the remotely fetches from the extension-version.json that I change if one of the patches gets fixed by duolingo. For example, if I change the number to 2 it will select patch 2 for everyone who has remote patch sync enabled. It's just for quality of life and can be disabled. This feature does NOT execute any remote code. |
 | Which patch should I use? | Whichever one works the best for you and that is not fixed by Duolingo. |
 | Why can't I buy items in the shop? | You are likely using one of the network interception or userscript patches from v3.4 and lower. Update your extension. |
