@@ -1,4 +1,4 @@
-## The extension is basically complete but I may...
+## The Duolingo Max extension is officially complete but, I may...
 
 ### Create a [Duolingo Adblock Extension](https://github.com/apersongithub/Duoblock-Origin/)
 * Will likely only be for **_Chrome Web Store_** due to the Duolingo Max extension being rejected there.
@@ -6,4 +6,5 @@
   * This is **NOT** guaranteed as I'm kinda done and bored of developing stuff lol but that might be the last thing I'll make.
 
 ### Extras
-* Update extension version in 2nd repository.
+* Update extension version in 2nd repository to notify users.
+  * Once chrome webstore extension breaks
