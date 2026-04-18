@@ -1,27 +1,27 @@
 # Contributing to Duolingo Max Extension (Chrome + Firefox)
-### Last updated: 11/6/25
+### Last updated: v3.6 (2026)
 
 Thank you for contributing and yes this guide is made with AI lol. This guide explains the code architecture, the patching pipeline, how “patch modes” work, and step-by-step instructions for adding new patches or new target chunks for both Chrome (MV3) and Firefox (MV2).
 
-Quick links to key files (permalinked to the current commit):
+Quick links to key files:
 - Chrome
-  - Background service worker: [extension/stable/chrome/background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/background.js)
-  - Content script: [extension/stable/chrome/content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/content_script.js)
-  - Page hook: [extension/stable/chrome/page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/page_hook.js)
-  - In-page injector module: [extension/stable/chrome/injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/injection.js)
-  - Patch logic (shared): [extension/stable/chrome/shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/patches.js)
-  - Default patch config helper: [extension/stable/chrome/shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/defaults.js)
-  - Options UI logic: [extension/stable/chrome/options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/options.js)
-  - Popup script: [extension/stable/chrome/popup.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/popup.js)
-  - Manifest (MV3): [extension/stable/chrome/manifest.json](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/manifest.json)
+  - Background service worker: [extension/stable/chrome/background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/background.js)
+  - Content script: [extension/stable/chrome/content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/content_script.js)
+  - Page hook: [extension/stable/chrome/page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/page_hook.js)
+  - In-page injector module: [extension/stable/chrome/injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/injection.js)
+  - Patch logic (shared): [extension/stable/chrome/shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/patches.js)
+  - Default patch config helper: [extension/stable/chrome/shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/defaults.js)
+  - Options UI logic: [extension/stable/chrome/options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/options.js)
+  - Popup script: [extension/stable/chrome/popup.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/popup.js)
+  - Manifest (MV3): [extension/stable/chrome/manifest.json](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/manifest.json)
 - Firefox
-  - Background (event page): [extension/stable/firefox/background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/background.js)
-  - Content script: [extension/stable/firefox/content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js)
-  - Page hook: [extension/stable/firefox/page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/page_hook.js)
-  - In-page injector: [extension/stable/firefox/injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/injection.js)
-  - Default patch helper (MV2 global): [extension/stable/firefox/shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/shared/defaults.js)
-  - Options UI logic: [extension/stable/firefox/options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/options.js)
-  - Manifest (MV2): [extension/stable/firefox/manifest.json](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/manifest.json)
+  - Background (event page): [extension/stable/firefox/background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/background.js)
+  - Content script: [extension/stable/firefox/content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/content_script.js)
+  - Page hook: [extension/stable/firefox/page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/page_hook.js)
+  - In-page injector: [extension/stable/firefox/injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/injection.js)
+  - Default patch helper (MV2 global): [extension/stable/firefox/shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/shared/defaults.js)
+  - Options UI logic: [extension/stable/firefox/options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/options.js)
+  - Manifest (MV2): [extension/stable/firefox/manifest.json](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/manifest.json)
 
 Also used at runtime:
 - Remote config: https://raw.githubusercontent.com/apersongithub/Duolingo-Unlimited-Hearts/refs/heads/main/extension-version.json (key PATCH sets the default patch mode)
@@ -34,9 +34,9 @@ Note: Chrome Web Store distribution is not supported (manual install only). Fire
 
 High-level flow (life of a Duolingo chunk):
 1. page_hook.js intercepts dynamic <script> insertion for “target” chunks and prevents their execution.
-   - Chrome hook: [page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/page_hook.js)
-   - Firefox hook: [page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/page_hook.js)
-   - Targeted by RE: app, 7220, 6150, 4370, etc.
+   - Chrome hook: [page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/page_hook.js)
+   - Firefox hook: [page_hook.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/page_hook.js)
+   - Targeted dynamically by Regex: `app`, and broadly all numeric Webpack chunks (e.g. `\d{3,5}`).
 
 2. The hook dispatches a window event: ext-script-blocked with {url}.
 
@@ -47,37 +47,37 @@ High-level flow (life of a Duolingo chunk):
      - patched code (if background succeeded), or
      - a signal to let injection.js fetch + patch in-page as fallback.
 
-   Chrome content script: [content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/content_script.js)  
-   Firefox content script: [content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js)
+   Chrome content script: [content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/content_script.js)  
+   Firefox content script: [content_script.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/content_script.js)
 
 4. injection.js orchestrates execution order and app readiness:
    - Keeps a queue and a code map.
    - Once the “app” chunk executes, it fires ext-app-ready and flushes the queue.
    - Applies patches by calling applyPatches(url, code) from shared/patches.js.
-   - Chrome injector: [injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/injection.js)  
-     Firefox injector: [injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/injection.js)
+   - Chrome injector: [injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/injection.js)  
+     Firefox injector: [injection.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/injection.js)
 
-5. Background applies patches (preferred path):
-   - Fetches the original chunk (no-store).
+5. Background applies patches (via Service Worker / Event Page):
+   - Securely fetches the original chunk via the native HTTP disk cache (`cache: 'default'`) fully dodging CORS origin restrictions.
    - Applies mode-aware transformations via shared/patches.js.
-   - Caches patched code in storage.local by key: patched:{mode}:{url}.
-   - Chrome background: [background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/background.js)  
-     Firefox background: [background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/background.js)
+   - Returns patched code directly across the extension message port (eliminating `storage.local` caching overheads).
+   - Chrome background: [background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/background.js)  
+     Firefox background: [background.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/background.js)
 
 6. Shared patch logic:
    - URL/name detection (app, 7220, 6150, 4370).
    - Patch mode dispatch 1..9.
    - Transform functions: patchApp, patch7220, patch6150, patch4370, etc.
-   - Chrome shared patches: [shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/patches.js)
+   - Chrome shared patches: [shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/patches.js)
 
 7. Options + remote default:
    - The default patch mode is read from extension-version.json (PATCH).
    - Users can either “sync to remote default” or manually override a selection.
-   - Chrome default helper: [shared/defaults.js (MV3)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/defaults.js)
-   - Firefox default helper: [shared/defaults.js (MV2 global)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/shared/defaults.js)
+   - Chrome default helper: [shared/defaults.js (MV3)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/defaults.js)
+   - Firefox default helper: [shared/defaults.js (MV2 global)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/shared/defaults.js)
    - Options logic:
-     - Chrome: [options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/options.js)
-     - Firefox: [options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/options.js)
+     - Chrome: [options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/options.js)
+     - Firefox: [options.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/options.js)
 
 8. Userscripts and UI helpers:
    - For certain modes (4,5,8,9), content scripts inject a bootstrap userscript file, not code-mutations.
@@ -110,10 +110,10 @@ Defined and dispatched in: [shared/patches.js → applyPatches](https://github.c
 - Mode 7 (Immersive variant):
   - Like Mode 1 but injects “immersive_subscription” (see patchAppImmersive).
 
-Chunk identifiers currently handled inside patches:
-- app.js (APP_RE)
-- 7220, 6150, 4370 variants (CHUNK_XXXX_RE)
-All chunk patterns are matched by filename only (final path segment).
+Chunk identifiers explicitly mutated inside `shared/patches.js`:
+- `app.js` (APP_RE): Core hook and framework logic.
+- `7220`, `6150`, `4370`, etc (CHUNK_XXXX_RE): Route-specific React components.
+*Note: While `\d{3,5}` broadly intercepts all numerical chunks for ordering, `applyPatches` only mutates the explicit chunk numbers hardcoded within its scope.*
 
 
 
@@ -137,14 +137,8 @@ A) Add a new target chunk (example: “9999*.js”)
   - if (CHUNK_9999_RE.test(name)) code = patch9999(code);
 
 3) Teach interception layers to recognize the new chunk:
-- Update the CHUNK_REGEX in both content scripts:
-  - Chrome: [content_script.js line 2](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/content_script.js#L2)
-  - Firefox: [content_script.js line 3](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js#L3)
-  - Add “|9999” to the grouped alternation.
-
-- Update the page hooks’ RE similarly:
-  - Chrome: [page_hook.js line 6](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/page_hook.js#L6)
-  - Firefox: [page_hook.js line 6](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/page_hook.js#L6)
+- **Good News:** If your new chunk is simply a numeric string between 3 and 5 digits long (e.g. `9999.js`), you **DO NOT** need to update `content_script.js` or `page_hook.js`! 
+- Both Chrome and Firefox automatically intercept all generic Webpack numerical chunks universally using the `\d{3,5}` regex pattern. They will autonomously capture `9999.js` without manual whitelisting.
 
 4) Test on both browsers (see checklist below).
 
@@ -155,16 +149,16 @@ B) Add a new patch mode (example: Mode 10)
 2) If it’s a userscript mode:
 - Add userscripts/patchN.js.
 - Ensure it’s declared in manifests’ web_accessible_resources:
-  - Chrome MV3: [manifest.json → web_accessible_resources.resources](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/manifest.json#L51-L67)
-  - Firefox MV2: [manifest.json → web_accessible_resources array](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/manifest.json#L54-L68)
+  - Chrome MV3: [manifest.json → web_accessible_resources.resources](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/manifest.json#L51-L67)
+  - Firefox MV2: [manifest.json → web_accessible_resources array](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/manifest.json#L54-L68)
 
 - Map the mode in the content script injection logic:
-  - Chrome mapping: [content_script.js lines 81–88](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/content_script.js#L81-L88)
-  - Firefox mapping: [content_script.js lines 60–67](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js#L60-L67)
+  - Chrome mapping: [content_script.js lines 81–88](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/content_script.js#L81-L88)
+  - Firefox mapping: [content_script.js lines 60–67](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/content_script.js#L60-L67)
 
 3) Update both Options UIs to expose the new mode:
-- Chrome: options.html (radio button) and [options.js (setRadioMode/readSelectedPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/options.js#L19-L29) + [L61-L69](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/options.js#L61-L69)
-- Firefox: options.html (radio) and [options.js (setRadioChecked/readSelectedPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/options.js#L13-L18) + [L47-L53](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/options.js#L47-L53)
+- Chrome: options.html (radio button) and [options.js (setRadioMode/readSelectedPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/options.js#L19-L29) + [L61-L69](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/options.js#L61-L69)
+- Firefox: options.html (radio) and [options.js (setRadioChecked/readSelectedPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/options.js#L13-L18) + [L47-L53](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/options.js#L47-L53)
 
 4) Consider remote default behavior:
 - The default patch mode is controlled by extension-version.json → PATCH key.
@@ -180,7 +174,7 @@ C) Add transformations to an existing patch function
 
 ## 4) Patching patterns and helpers
 
-See: [shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/patches.js)
+See: [shared/patches.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/patches.js)
 
 - URL classification
   - isAppUrl(url): checks filename starts with app.
@@ -206,8 +200,8 @@ Tips for safe transforms:
 - content_script.js:
   - Maintains a Set of processed URLs.
   - Computes the selected patch mode early (from chrome.storage.sync and remote default rules).
-    - Chrome: [getSettingsPatchMode](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/content_script.js#L40-L71)
-    - Firefox: [finalizeModeAndFlush/getSettingsPatchMode](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js#L23-L51)
+    - Chrome: [getSettingsPatchMode](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/content_script.js#L40-L71)
+    - Firefox: [finalizeModeAndFlush/getSettingsPatchMode](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/content_script.js#L23-L51)
   - Injects injection.js (type=module) and page_hook.js (plain).
   - Posts:
     - { source: 'ext-injector-enqueue', url, patchMode }
@@ -222,8 +216,8 @@ Tips for safe transforms:
 ## 6) Settings, remote default, and storage
 
 - Remote default source:
-  - Chrome MV3 import function: [shared/defaults.js (fetchDefaultPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/shared/defaults.js#L7-L18)
-  - Firefox MV2 exposes fetchDefaultPatch on globalThis: [shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/shared/defaults.js)
+  - Chrome MV3 import function: [shared/defaults.js (fetchDefaultPatch)](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/shared/defaults.js#L7-L18)
+  - Firefox MV2 exposes fetchDefaultPatch on globalThis: [shared/defaults.js](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/shared/defaults.js)
 
 - Options UIs:
   - Chrome keys: syncDefaultPatch (boolean), userOverridePatch (boolean)
@@ -233,9 +227,9 @@ Tips for safe transforms:
 - Clearing site localStorage from options:
   - Chrome broadcasts a token via chrome.storage.sync:
     - Key: __ext_clear_localstorage_token__ (content scripts watch and localStorage.clear()).
-    - See: [chrome/options.js L171–187 + L276–284](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/chrome/options.js#L171-L187)
+    - See: [chrome/options.js L171–187 + L276–284](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/chrome/options.js#L171-L187)
   - Firefox uses storage.local with key __ext_clear_ls__ and a nonce:
-    - See: [firefox/content_script.js L391–419 and onChanged handler L346–367](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/8f0dcb688633702f9817f9e68f8615f95df549b3/extension/stable/firefox/content_script.js#L391-L419)
+    - See: [firefox/content_script.js L391–419 and onChanged handler L346–367](https://github.com/apersongithub/Duolingo-Unlimited-Hearts/blob/main/extension/stable/firefox/content_script.js#L391-L419)
 
 
 
@@ -308,7 +302,7 @@ Chrome-specific
 ## 11) Troubleshooting
 
 - “Script executed before patching”: ensure page_hook RE and content_script CHUNK_REGEX include the new chunk ID, and that injection.js loads before any enqueue/patch posts.
-- “Patched code not applied”: check background logs (FETCH_AND_PATCH), and the storage.local cache key.
+- “Patched code not applied”: check background service worker logs (FETCH_AND_PATCH errors or Origin CORS blocks).
 - “MV3 import error”: verify Chrome background is ESM-safe and paths are correct.
 - “Firefox fetchDefaultPatch undefined”: ensure firefox/shared/defaults.js is loaded (it’s listed before background/content in MV2 manifests).
 
@@ -340,8 +334,7 @@ case 1: {
 ```
 
 2) Update intercept regexes:
-- content_script.js (Chrome + Firefox): add 9999 inside CHUNK_REGEX’ group.
-- page_hook.js (Chrome + Firefox): add 9999 inside RE’s group.
+- **Automatic!** Because `9999` is a 4-digit number, the interceptors (`CHUNK_REGEX` inside `content_script.js` and `page_hook.js`) will catch it autonomously. No manual whitelisting required.
 
 3) Load in both browsers and verify in DevTools Network that:
 - 9999*.js requests are blocked by the hook, fetched by background, patched, then executed via blob/script.
